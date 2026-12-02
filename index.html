@@ -3,160 +3,418 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gonzalo Romero - Home</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-pwCdBq+e8HbBEmDYEhCN2tbujhMExzldPvekXPSzrhEo4+6zUnqFJCK0H/GtT8so5R5VDMr0hldRg3z4gzwNbw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Gonzalo Romero</title>
+  <meta name="description" content="Gonzalo Romero — Researcher at ISEAK. Public policy evaluation, with a focus on the labour market, poverty and inequality.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b8432b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='16' fill='white'%3EGR%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grm-hub.github.io/">
+  <meta property="og:title" content="Gonzalo Romero">
+  <meta property="og:description" content="Researcher at ISEAK. Public policy evaluation, with a focus on the labour market, poverty and inequality.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* Self-hosted fonts (SIL Open Font License), latin subset */
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("fonts/inter-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Newsreader";
+      font-style: normal;
+      font-weight: 500 600;
+      font-display: swap;
+      src: url("fonts/newsreader-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --subtle: #a8a29e;
+      --border: #e7e5e4;
+      --accent: #b8432b;
+      --accent-soft: #fbeee9;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0a09;
+        --surface: #1c1917;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --subtle: #78716c;
+        --border: #292524;
+        --accent: #f0876c;
+        --accent-soft: #3a1d15;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f2f2f2; /* Soft gray background */
       margin: 0;
-      padding: 0;
-      display: flex; /* Use flexbox for layout */
-      justify-content: center; /* Center the content horizontally */
-      align-items: stretch; /* Stretch the content vertically */
-      min-height: 100vh; /* Full height of viewport */
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 800px;
-      padding: 20px;
-      background-color: #fff; /* White content background */
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
-      display: flex; /* Use flexbox for layout */
-      flex-direction: column; /* Stack children vertically */
-      justify-content: center; /* Center the content vertically */
-      align-items: center; /* Center the content horizontally */
-      flex: 1; /* Expand container to fill available space */
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    header {
-      width: 600px; /* Width of the sidebar */
-      background-color: #444; /* Dark gray header background */
-      color: #fff; /* White text */
-      padding: 20px;
-      text-align: center;
-      border-radius: 10px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 56px;
     }
-    .content {
-      max-width: 600px; /* Limit width for better readability */
-      text-align: left;
-      margin-top: 20px;
+
+    .hero h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(40px, 7vw, 56px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
     }
-    .section {
+    .hero h1 .dot { color: var(--accent); }
+    .hero-id {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+    .hero-id h1 { margin: 0; }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      flex: none;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 1.5px var(--accent);
+    }
+    .hero .role {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+    .hero .role strong { color: var(--text); font-weight: 500; }
+
+    .socials { display: flex; gap: 10px; flex-wrap: wrap; }
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color .15s, transform .15s;
+    }
+    .socials a:hover {
+      text-decoration: none;
+      border-color: var(--subtle);
+      transform: translateY(-1px);
+    }
+    .socials svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* Sections */
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    section h2 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin: 0 0 24px;
+    }
+
+    .card {
+      display: block;
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: inherit;
+      transition: border-color .15s, box-shadow .15s, transform .15s;
+    }
+    .card + .card { margin-top: 14px; }
+    a.card:hover {
+      text-decoration: none;
+      border-color: var(--subtle);
+      box-shadow: 0 8px 24px -12px rgba(0,0,0,.18);
+      transform: translateY(-2px);
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
-    }
-    .section h2 {
-      margin-bottom: 10px;
-    }
-    .section p {
-      margin-bottom: 10px;
-    }
-    .entry {
-      background-color: #f9f9f9;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      margin-bottom: 20px;
-      position: relative;
+      font-size: 13px;
+      color: var(--muted);
     }
     .tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background-color: #280274; /* Dark purple tag background */
-      color: #fff; /* White text */
-      padding: 5px 10px;
-      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .card h3 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card .venue { font-style: italic; }
+
+    /* Bio */
+    .bio { margin: 0 0 28px; max-width: 620px; }
+    .bio p { margin: 0 0 12px; color: var(--muted); }
+    .bio p:last-child { margin-bottom: 0; }
+    .bio strong { color: var(--text); font-weight: 500; }
+
+    /* Compact list (reports) */
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows li { border-top: 1px solid var(--border); }
+    .rows li:first-child { border-top: 0; }
+    .rows a {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 4px 16px;
+      padding: 14px 0;
+      color: inherit;
+    }
+    .rows a:hover { text-decoration: none; }
+    .rows a:hover .t { color: var(--accent); }
+    .rows .y { color: var(--subtle); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .rows .t { font-family: "Newsreader", Georgia, serif; font-size: 18px; line-height: 1.35; transition: color .15s; }
+    .rows .m { grid-column: 2; font-size: 14px; color: var(--muted); }
+    .note { margin: 16px 0 0; font-size: 14px; color: var(--subtle); }
+
+    footer {
+      padding: 40px 0 56px;
+      border-top: 1px solid var(--border);
       font-size: 14px;
+      color: var(--subtle);
     }
-    nav {
-      margin-top: 20px;
-    }
-    nav a {
-      text-decoration: none;
-      color: #444;
-      padding: 5px 10px;
-      border-radius: 5px;
-      background-color: #eaeaea;
-    }
-    nav a:hover {
-      background-color: #d3d3d3;
-    }
-    .social-icons {
-      margin-top: 20px;
-    }
-    .social-icons a {
-      color: #fff;
-      text-decoration: none;
-      margin: 0 5px;
-      font-size: 20px;
+
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 56px 0 40px; }
+      .hero-id { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .avatar { width: 88px; height: 88px; }
+      .card { padding: 18px; }
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <h1>Gonzalo Romero</h1>
-    <p>PhD Candidate in Economics</p>
-    <p>Junior Researcher at ISEAK</p>
-    <div class="social-icons">
-      <a href="https://twitter.com/grmatilla" target="_blank"><i class="fab fa-twitter"></i></a>
-      <a href="https://github.com/grm-hub" target="_blank"><i class="fab fa-github"></i></a>
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-id">
+        <img class="avatar" src="photo.jpg" alt="Gonzalo Romero" width="96" height="96">
+        <h1>Gonzalo Romero<span class="dot">.</span></h1>
+      </div>
+      <p class="role">PhD in Economics, UPV/EHU · <strong>Researcher at ISEAK</strong></p>
+      <div class="bio">
+        <p>I work on <strong>public policy evaluation</strong>, with a particular focus on the <strong>labour market</strong>, <strong>poverty</strong> and <strong>inequality</strong>.</p>
+      </div>
+      <div class="socials">
+        <a href="cv.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 1.5V9h5.5L13 3.5zM8 12v1.6h8V12H8zm0 3.4V17h8v-1.6H8z"/></svg>
+          CV
+        </a>
+        <a href="mailto:gonzalo.romero@iseak.eu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.6-8-5.6zM5.6 7 12 11.5 18.4 7H5.6z"/></svg>
+          Email
+        </a>
+        <a href="https://www.linkedin.com/in/gonzalo-romero-matilla-39a14785/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://twitter.com/grmatilla" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          @grmatilla
+        </a>
+        <a href="https://github.com/grm-hub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
     </div>
-  </header>
 
-  <nav>
-    <a href="#">Home</a>
-    <a href="research.html">Research</a>
-  </nav>
+    <section id="publications">
+      <h2>Publications</h2>
 
-    <section class="section">
-      <h2>Selected Publications</h2>
-      <div class="entry">
+      <a class="card" href="https://investigacionesregionales.org/en/article/regional-minimum-income-schemes-and-poverty-mitigation-over-the-business-cycle-evidence-from-the-basque-country/" target="_blank" rel="noopener">
+        <div class="meta">
+          <span class="tag">Journal Article</span>
+          <span>2026</span>
+        </div>
+        <h3>Regional minimum income schemes and poverty mitigation over the business cycle: evidence from the Basque Country</h3>
+        <p>with Lucía Gorjón and Antonio Villar</p>
+        <p class="venue">Investigaciones Regionales — Journal of Regional Research</p>
+      </a>
+
+      <a class="card" href="https://doi.org/10.1007/978-3-030-68127-2_695-1" target="_blank" rel="noopener">
+        <div class="meta">
+          <span class="tag">Book Chapter</span>
+          <span>2026</span>
+        </div>
+        <h3>Universal Child Benefits as a Tool for Poverty Reduction</h3>
+        <p>with Lucía Gorjón and Imanol Lizarraga</p>
+        <p class="venue">The Palgrave Handbook of Global Social Problems</p>
+      </a>
+
+      <a class="card" href="https://doi.org/10.1007/s13209-023-00291-1" target="_blank" rel="noopener">
+        <div class="meta">
+          <span class="tag">Journal Article</span>
+          <span>2024</span>
+        </div>
         <h3>Employment effects of the minimum wage: evidence from the Spanish 2019 reform</h3>
-        <span class="tag">Refereed Publication</span>
         <p>with Lucía Gorjón and David Martinez de Lafuente</p>
-        <p>SERIEs Journal of the Spanish Economic Association</p>
-        <p>Year: 2023</p>
-        <p><a href="#">https://doi.org/10.1007/s13209-023-00291-1</a></p>
-      </div>
-      <div class="entry">
-        <h3>Title of Publication 2</h3>
-        <span class="tag">Book Chapter</span>
-        <p>Authors: Gonzalo Romero, John Doe, Jane Smith</p>
-        <p>Journal/Conference: Journal/Conference Name</p>
-        <p>Year: YYYY</p>
-        <p><a href="#">Link to Publication</a></p>
-      </div>
-      <!-- Add more publications as needed -->
+        <p class="venue">SERIEs — Journal of the Spanish Economic Association, 15(1), 1–55</p>
+      </a>
+
+      <!-- Template for a new publication:
+      <a class="card" href="URL" target="_blank" rel="noopener">
+        <div class="meta"><span class="tag">Working Paper</span><span>YEAR</span></div>
+        <h3>Title</h3>
+        <p>with Co-author</p>
+        <p class="venue">Journal / Series</p>
+      </a>
+      -->
     </section>
 
-    <section class="section">
-      <h2>Work Projects</h2>
-      <div class="entry">
-        <p>Project 1</p>
-        <p>Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut aliquam purus et metus posuere, eget blandit erat faucibus.</p>
-        <p><a href="#">Link to Project</a></p>
-      </div>
-      <div class="entry">
-        <p>Project 2</p>
-        <p>Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut aliquam purus et metus posuere, eget blandit erat faucibus.</p>
-        <p><a href="#">Link to Project</a></p>
-      </div>
-      <!-- Add more projects as needed -->
+    <section id="contributions-to-books">
+      <h2>Contributions to Books</h2>
+
+      <a class="card" href="https://dialnet.unirioja.es/servlet/articulo?codigo=9310581" target="_blank" rel="noopener">
+        <div class="meta">
+          <span>2023</span>
+        </div>
+        <h3>El mercado laboral de Euskadi ante los retos del futuro</h3>
+        <p>with Sara de la Rica, Lucía Gorjón, David Martínez de Lafuente and Alejandra Campero</p>
+        <p class="venue">La mirada larga: retos de futuro para la ciudadanía vasca, Los Libros de la Catarata, 20–39</p>
+      </a>
+
+      <a class="card" href="https://elobservatoriosocial.fundacionlacaixa.org/en/-/desigualdad-y-pacto-social" target="_blank" rel="noopener">
+        <div class="meta">
+          <span>2022</span>
+        </div>
+        <h3>Desiguales ante el empleo</h3>
+        <p>with Sara de la Rica and Lucía Gorjón</p>
+        <p class="venue">Desigualdad y pacto social, Observatorio Social de la Fundación “la Caixa”, 25–41</p>
+      </a>
+      <p class="note">In Spanish.</p>
     </section>
 
-    <section class="section">
-      <h2>Blog & Personal Projects</h2>
-      <div class="entry">
-        <p>Blog Post 1</p>
-        <p>Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut aliquam purus et metus posuere, eget blandit erat faucibus.</p>
-        <p><a href="#">Read More</a></p>
+    <section id="work-in-progress">
+      <h2>Work in Progress</h2>
+
+      <div class="card">
+        <h3>Unravelling the determinants of in-work poverty in Spain</h3>
+        <p>with Lucía Gorjón</p>
+        <p class="venue">Presented at the X Congress of the Spanish Social Policy Network (REPS), Logroño, 2025</p>
       </div>
-      <div class="entry">
-        <p>Personal Project 1</p>
-        <p>Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut aliquam purus et metus posuere, eget blandit erat faucibus.</p>
-        <p><a href="#">Link to Project</a></p>
-      </div>
-      <!-- Add more blog posts or personal projects as
+    </section>
+
+    <section id="reports">
+      <h2>Reports &amp; Policy Briefs</h2>
+
+      <ul class="rows">
+        <li><a href="https://iseak.eu/publicacion/reforma-laboral-de-2021-mas-contratos-indefinidos-o-mas-estabilidad-real" target="_blank" rel="noopener">
+          <span class="y">2026</span>
+          <span class="t">Reforma Laboral de 2021: ¿más contratos indefinidos o más estabilidad real?</span>
+          <span class="m">Policy brief · with Lucía Gorjón and Imanol Lizarraga</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/pobreza-laboral-y-el-impacto-de-las-condiciones-laborales-en-los-hogares-con-menores-en-espana" target="_blank" rel="noopener">
+          <span class="y">2025</span>
+          <span class="t">Pobreza laboral y el impacto de las condiciones laborales en los hogares con menores en España</span>
+          <span class="m">ISEAK report · with Lucía Gorjón</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/estudio-sobre-la-poblacion-inmigrante-y-el-empleo-en-bizkaia" target="_blank" rel="noopener">
+          <span class="y">2025</span>
+          <span class="t">Estudio sobre la población inmigrante y el empleo en Bizkaia</span>
+          <span class="m">ISEAK report</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/radiografia-de-la-poblacion-inmigrante-en-bizkaia" target="_blank" rel="noopener">
+          <span class="y">2025</span>
+          <span class="t">Radiografía de la población inmigrante en Bizkaia</span>
+          <span class="m">ISEAK report</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/diagnostico-de-la-pobreza-laboral-en-espana" target="_blank" rel="noopener">
+          <span class="y">2024</span>
+          <span class="t">Diagnóstico de la pobreza laboral en España</span>
+          <span class="m">ISEAK report for Oxfam Intermón · with Lucía Gorjón</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/el-impacto-de-la-prestacion-universal-por-crianza-en-la-reduccion-de-la-pobreza-en-espana-un-ejercicio-de-microsimulacion" target="_blank" rel="noopener">
+          <span class="y">2024</span>
+          <span class="t">El impacto de la prestación universal por crianza en la reducción de la pobreza en España: un ejercicio de microsimulación</span>
+          <span class="m">ISEAK report · with Lucía Gorjón</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/review-paper-on-minimum-wage-and-living-wage-policies-in-peripheral-european-countries" target="_blank" rel="noopener">
+          <span class="y">2023</span>
+          <span class="t">Review paper on minimum wage and living wage policies in peripheral European countries</span>
+          <span class="m">Cowork4YOUTH report · with Ainhoa Osés</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/transnational-report-on-neets-skills-gap-and-employment-policies-in-peripheral-european-countries" target="_blank" rel="noopener">
+          <span class="y">2023</span>
+          <span class="t">Transnational report on NEETs, skills gap and employment policies in peripheral European countries</span>
+          <span class="m">Cowork4YOUTH report</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/libro-blanco-del-empleo-en-euskadi" target="_blank" rel="noopener">
+          <span class="y">2023</span>
+          <span class="t">Libro Blanco del Empleo en Euskadi: retos y propuestas para la sociedad que seremos</span>
+          <span class="m">ISEAK Foundation · with Sara de la Rica, Alejandra Campero, Lucía Gorjón and David Martínez de Lafuente</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/el-impacto-de-la-subida-del-salario-minimo-interprofesional-en-la-desigualdad-y-el-empleo" target="_blank" rel="noopener">
+          <span class="y">2021</span>
+          <span class="t">El impacto de la subida del Salario Mínimo Interprofesional en la desigualdad y el empleo</span>
+          <span class="m">ISEAK report for the Ministry of Labour and Social Economy · with Sara de la Rica, Lucía Gorjón and David Martínez de Lafuente</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/pobreza-y-desigualdad-en-euskadi-el-papel-de-la-rgi" target="_blank" rel="noopener">
+          <span class="y">2020</span>
+          <span class="t">Pobreza y desigualdad en Euskadi: el papel de la RGI</span>
+          <span class="m">ISEAK report for the Basque Government · with Sara de la Rica, Lucía Gorjón and Ainhoa Vega-Bayo</span>
+        </a></li>
+        <li><a href="https://iseak.eu/publicacion/poverty-in-the-basque-country-and-poverty-reduction-measures" target="_blank" rel="noopener">
+          <span class="y">2019</span>
+          <span class="t">Poverty in the Basque Country and Poverty Reduction Measures</span>
+          <span class="m">ISEAK Working Paper · with Sara de la Rica, Lucía Gorjón and Ainhoa Vega-Bayo</span>
+        </a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year">2026</span></div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
