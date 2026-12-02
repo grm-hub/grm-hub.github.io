@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Gonzalo Romero</title>
+  <meta name="description" content="Curriculum vitae of Gonzalo Romero, Researcher at ISEAK.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b8432b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='16' fill='white'%3EGR%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("fonts/inter-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Newsreader";
+      font-style: normal;
+      font-weight: 500 600;
+      font-display: swap;
+      src: url("fonts/newsreader-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #fafaf9;
+      --paper: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --subtle: #a8a29e;
+      --border: #e7e5e4;
+      --accent: #b8432b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0a09;
+        --paper: #1c1917;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --subtle: #78716c;
+        --border: #292524;
+        --accent: #f0876c;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .toolbar a { color: var(--muted); text-decoration: none; }
+    .toolbar a:hover { color: var(--accent); }
+
+    .page {
+      max-width: 820px;
+      margin: 16px auto 56px;
+      padding: 56px 64px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    header.cv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--text);
+    }
+    .cv-head h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 6px;
+    }
+    .cv-head .dot { color: var(--accent); }
+    .cv-head .role { margin: 0; color: var(--muted); }
+    .contact {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: right;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    section { margin-top: 26px; break-inside: auto; }
+    section h2 {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 2px 20px;
+      padding: 6px 0;
+      break-inside: avoid;
+    }
+    .entry .when { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+    .entry .what strong { font-weight: 600; }
+    .entry .sub { color: var(--muted); }
+    .entry .detail { color: var(--muted); font-size: 13.5px; }
+    .entry p { margin: 0; }
+
+    .cites { list-style: none; margin: 0; padding: 0; }
+    .cites li {
+      padding: 5px 0 5px 20px;
+      text-indent: -20px;
+      break-inside: avoid;
+    }
+    .cites .me { font-weight: 600; }
+    .cites em { font-style: italic; }
+    .subhead {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 14px 0 4px;
+    }
+    .subhead:first-of-type { margin-top: 0; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+    .plain { list-style: none; margin: 0; padding: 0; }
+    .plain li { padding: 2px 0; }
+    .two-col .plain { display: flex; flex-wrap: wrap; gap: 0 18px; }
+    .plain .lvl { color: var(--muted); }
+
+    .updated { margin-top: 32px; font-size: 12px; color: var(--subtle); }
+
+    @media (max-width: 640px) {
+      .toolbar { padding: 16px 16px 0; }
+      .page { margin: 12px 0 32px; padding: 32px 16px; border-radius: 0; border-left: 0; border-right: 0; }
+      .contact { text-align: left; }
+      .entry { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    @page { size: A4; margin: 16mm 17mm; }
+    @media print {
+      :root {
+        --bg: #fff; --paper: #fff; --text: #111; --muted: #444; --subtle: #777;
+        --border: #d6d3d1; --accent: #b8432b;
+      }
+      body { font-size: 9.4pt; line-height: 1.42; }
+      .toolbar { display: none; }
+      .page { margin: 0; padding: 0; border: 0; max-width: none; }
+      .cv-head h1 { font-size: 24pt; }
+      .contact { font-size: 8.6pt; }
+      section { margin-top: 12pt; }
+      section h2 { font-size: 8pt; }
+      .entry { grid-template-columns: 30mm 1fr; padding: 3pt 0; }
+      .entry .when { white-space: nowrap; }
+      section h2 { break-after: avoid; page-break-after: avoid; }
+      section h2 + * { break-before: avoid; }
+      .entry .when, .entry .detail { font-size: 8.8pt; }
+      .cites li { padding: 2pt 0 2pt 14pt; text-indent: -14pt; }
+      a { text-decoration: none; }
+      .updated { margin-top: 18pt; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="toolbar">
+    <a href="./">← Home</a>
+    <a href="cv.pdf" download>Download PDF</a>
+  </nav>
+
+  <article class="page">
+    <header class="cv-head">
+      <div>
+        <h1>Gonzalo Romero Matilla<span class="dot">.</span></h1>
+        <p class="role">Researcher, ISEAK Foundation</p>
+      </div>
+      <ul class="contact">
+        <li><a href="mailto:gonzalo.romero@iseak.eu">gonzalo.romero@iseak.eu</a></li>
+        <li><a href="https://grm-hub.github.io/">grm-hub.github.io</a></li>
+        <li>ISEAK, Henao 13, 5ºA · 48009 Bilbao, Spain</li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>Research Interests</h2>
+      <p>Poverty and inequality · Minimum income schemes · Labour market · Public policy evaluation</p>
+    </section>
+
+    <section>
+      <h2>Employment</h2>
+      <div class="entry">
+        <div class="when">Jun 2021 – present</div>
+        <div class="what">
+          <p><strong>Researcher</strong>, ISEAK Foundation, Bilbao</p>
+          <p class="detail">Analysis of poverty, inequality and the labour market using administrative and survey data.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Sep 2019 – Jun 2021</div>
+        <div class="what"><p><strong>Research Analyst</strong>, ISEAK Foundation, Bilbao</p></div>
+      </div>
+      <div class="entry">
+        <div class="when">2017 – 2018</div>
+        <div class="what">
+          <p><strong>Intern</strong>, Provincial Council of Álava, Vitoria-Gasteiz</p>
+          <p class="detail">Internship programme of the Basque Association of Economists.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="when">2020 – 2024</div>
+        <div class="what">
+          <p><strong>PhD in Quantitative Finance and Economics</strong>, University of the Basque Country (UPV/EHU)</p>
+          <p class="detail">Thesis: <em>Three Essays on Public Policy Evaluation</em>. Supervisors: Sara de la Rica and Lucía Gorjón.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2018 – 2019</div>
+        <div class="what"><p><strong>MSc in Empirical Applications and Policies</strong>, University of the Basque Country (UPV/EHU)</p></div>
+      </div>
+      <div class="entry">
+        <div class="when">2011 – 2016</div>
+        <div class="what"><p><strong>BA in Economics</strong> (taught in English), Universidad Carlos III de Madrid</p></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div>
+        <h2>Languages</h2>
+        <ul class="plain">
+          <li>Spanish <span class="lvl">— native</span></li>
+          <li>English <span class="lvl">— C1</span></li>
+          <li>French <span class="lvl">— C1</span></li>
+          <li>Basque <span class="lvl">— C1</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Software</h2>
+        <ul class="plain">
+          <li>Stata</li>
+          <li>R</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Publications</h2>
+      <ul class="cites">
+        <li>Gorjón, L., <span class="me">Romero, G.</span> &amp; Villar, A. (2026). Regional minimum income schemes and poverty mitigation over the business cycle: evidence from the Basque Country. <em>Investigaciones Regionales – Journal of Regional Research</em>.</li>
+        <li>Gorjón, L., <span class="me">Romero, G.</span> &amp; Lizarraga, I. (2026). Universal Child Benefits as a Tool for Poverty Reduction. In <em>The Palgrave Handbook of Global Social Problems</em>. Palgrave Macmillan. <a href="https://doi.org/10.1007/978-3-030-68127-2_695-1">doi:10.1007/978-3-030-68127-2_695-1</a></li>
+        <li>Gorjón, L., Martínez de Lafuente, D. &amp; <span class="me">Romero, G.</span> (2024). Employment effects of the minimum wage: evidence from the Spanish 2019 reform. <em>SERIEs</em>, 15(1), 1–55. <a href="https://doi.org/10.1007/s13209-023-00291-1">doi:10.1007/s13209-023-00291-1</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contributions to Books <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--subtle)">(in Spanish)</span></h2>
+      <ul class="cites">
+        <li>De la Rica, S., Gorjón, L., Martínez de Lafuente, D., Campero, A. &amp; <span class="me">Romero, G.</span> (2023). El mercado laboral de Euskadi ante los retos del futuro. In <em>La mirada larga: retos de futuro para la ciudadanía vasca</em> (pp. 20–39). Los Libros de la Catarata.</li>
+        <li>De la Rica, S., Gorjón, L. &amp; <span class="me">Romero, G.</span> (2022). Desiguales ante el empleo. In L. Ayala (Coord.), <em>Desigualdad y pacto social</em> (pp. 25–41). Observatorio Social de la Fundación “la Caixa”.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Work in Progress</h2>
+      <ul class="cites">
+        <li><span class="me">Romero, G.</span> &amp; Gorjón, L. Unravelling the determinants of in-work poverty in Spain. Presented at the X Congress of the Spanish Social Policy Network (REPS), Logroño, 2025.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Reports &amp; Policy Briefs</h2>
+      <ul class="cites">
+        <li>Gorjón, L., <span class="me">Romero, G.</span> &amp; Lizarraga, I. (2026). Reforma Laboral de 2021: ¿más contratos indefinidos o más estabilidad real? ISEAK Policy Brief.</li>
+        <li><span class="me">Romero, G.</span> &amp; Gorjón, L. (2025). Pobreza laboral y el impacto de las condiciones laborales en los hogares con menores en España. ISEAK Report.</li>
+        <li><span class="me">Romero, G.</span> (2025). Estudio sobre la población inmigrante y el empleo en Bizkaia. ISEAK Report.</li>
+        <li><span class="me">Romero, G.</span> (2025). Radiografía de la población inmigrante en Bizkaia. ISEAK Report.</li>
+        <li>Gorjón, L. &amp; <span class="me">Romero, G.</span> (2024). Diagnóstico de la pobreza laboral en España. ISEAK Report for Oxfam Intermón.</li>
+        <li>Gorjón, L. &amp; <span class="me">Romero, G.</span> (2024). El impacto de la prestación universal por crianza en la reducción de la pobreza en España: un ejercicio de microsimulación. ISEAK Report.</li>
+        <li><span class="me">Romero, G.</span> &amp; Osés, A. (2023). Review paper on minimum wage and living wage policies in peripheral European countries. Cowork4YOUTH.</li>
+        <li><span class="me">Romero, G.</span> (2023). Transnational report on NEETs, skills gap and employment policies in peripheral European countries. Cowork4YOUTH.</li>
+        <li>De la Rica, S., Campero, A., Gorjón, L., Martínez de Lafuente, D. &amp; <span class="me">Romero, G.</span> (2023). Libro Blanco del Empleo en Euskadi: retos y propuestas para la sociedad que seremos. ISEAK Foundation.</li>
+        <li>De la Rica, S., Gorjón, L., Martínez de Lafuente, D. &amp; <span class="me">Romero, G.</span> (2021). El impacto de la subida del Salario Mínimo Interprofesional en la desigualdad y el empleo. ISEAK Report for the Spanish Ministry of Labour and Social Economy.</li>
+        <li>De la Rica, S., Gorjón, L., <span class="me">Romero, G.</span> &amp; Vega-Bayo, A. (2020). Pobreza y desigualdad en Euskadi: el papel de la RGI. ISEAK Report for the Department of Employment and Social Policies, Basque Government.</li>
+        <li>De la Rica, S., Gorjón, L., <span class="me">Romero, G.</span> &amp; Vega-Bayo, A. (2019). Poverty in the Basque Country and Poverty Reduction Measures. ISEAK Working Paper.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Other Research Projects</h2>
+      <ul class="cites">
+        <li>Impact evaluation of Navarre’s Renta Garantizada and its employment incentives on poverty and labour inclusion. For the Department of Social Rights, Government of Navarre.</li>
+        <li>Design of regional top-ups to the Ingreso Mínimo Vital for needs not covered at national level. For the Government of the Canary Islands.</li>
+        <li>Design of a regional minimum income and ex-ante evaluation of its effect on poverty and its cost. For the Government of the Canary Islands.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Presentations</h2>
+      <div class="entry">
+        <div class="when">2025</div>
+        <div class="what"><p>X Congress of the Spanish Social Policy Network (REPS), Logroño</p></div>
+      </div>
+      <div class="entry">
+        <div class="when">Jun 2022</div>
+        <div class="what"><p>XV Labour Economics Meeting (Jornadas de Economía Laboral)</p></div>
+      </div>
+      <div class="entry">
+        <div class="when">Jun 2021</div>
+        <div class="what">
+          <p>II Workshop Series on Public Policy Evaluation, Observatory of Social Reality of Navarre</p>
+          <p class="detail">Administrative data and introduction to evaluation.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Nov 2019</div>
+        <div class="what">
+          <p>IvieLAB Workshop</p>
+          <p class="detail">Minimum income programmes: information systems and outcome evaluation.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <p class="updated">Last updated: December 2026</p>
+  </article>
+
+</body>
+</html>
